@@ -18,10 +18,10 @@ RETAINED_PER_G = 2.0  # grams of water a gram of spent grounds holds back
 # Eight drafts, each a different angle on the bitterness secret or steep method.
 # (angle, coffee g, water g, steep h, dilution water parts per concentrate part, text)
 CANDIDATES = [
-    ("fridge steep, no squeeze", 100, 500, 16, 1,
-     # Pass 2: ratio stated as 1:5, stir timed, "keep cold" made a fridge rule; nothing left to feel.
-     "1) 100g coffee, coarse as sea salt, + 500g cold water (1:5). Stir 15s. 2) Lid on, fridge 16h. "
-     "3) Filter; don't squeeze, it adds bitterness. 4) Mix 1:1 with water. Fridge, 7 days."),
+    ("fridge steep, no squeeze", 100, 500, 18, 1,
+     # Review 66510255: 18h fridge steep, paper filter named, storage rule before the dilution.
+     "1) 100g coffee, coarse as sea salt, in 500g cold water (1:5); stir 15s. 2) Cover, fridge 18h. "
+     "3) Paper-filter; don't squeeze (adds bitterness). 4) Fridge 7d; mix 1:1 with water."),
     ("sift the fines", 100, 500, 16, 1,
      "100g coffee ground coarse like sea salt; shake in a tea strainer to drop the bitter dust. "
      "Add 500g cold water, fridge 16h, filter. Dilute 1:1. Use within 7 days."),
@@ -63,7 +63,10 @@ def main() -> None:
         flag = "ok " if gate_ok(text) and numbers_ok(c, w, h, d) else "BAD"
         print(f"{len(text):4d} {flag} 1:{w / c:.0f} {h}h yield~{yield_g:.0f}g {angle}", file=sys.stderr)
     _, c, w, h, d, text = CANDIDATES[PICK]
-    assert gate_ok(text) and numbers_ok(c, w, h, d), "picked recipe fails a check"
+    if not gate_ok(text):
+        sys.exit(f"picked recipe fails the gate ({len(text)} chars, cap {CAP})")
+    if not numbers_ok(c, w, h, d):
+        sys.exit(f"picked recipe numbers out of zone: 1:{w / c:.1f}, {h}h, dilute 1:{d}")
     out_dir = os.environ.get("ENTRY_OUT_DIR", "/output")  # local runs point this elsewhere
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
