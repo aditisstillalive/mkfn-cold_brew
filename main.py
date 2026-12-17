@@ -19,8 +19,9 @@ RETAINED_PER_G = 2.0  # grams of water a gram of spent grounds holds back
 # (angle, coffee g, water g, steep h, dilution water parts per concentrate part, text)
 CANDIDATES = [
     ("fridge steep, no squeeze", 100, 500, 16, 1,
-     "1) 100g coffee, coarse as sea salt, + 500g cold water; stir. 2) Lid on, fridge 16h. "
-     "3) Filter; never squeeze grounds, it adds bitterness. 4) Mix 1:1 with water. Keep cold, 7 days."),
+     # Pass 2: ratio stated as 1:5, stir timed, "keep cold" made a fridge rule; nothing left to feel.
+     "1) 100g coffee, coarse as sea salt, + 500g cold water (1:5). Stir 15s. 2) Lid on, fridge 16h. "
+     "3) Filter; don't squeeze, it adds bitterness. 4) Mix 1:1 with water. Fridge, 7 days."),
     ("sift the fines", 100, 500, 16, 1,
      "100g coffee ground coarse like sea salt; shake in a tea strainer to drop the bitter dust. "
      "Add 500g cold water, fridge 16h, filter. Dilute 1:1. Use within 7 days."),
